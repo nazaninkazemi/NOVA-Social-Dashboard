@@ -1413,3 +1413,44 @@ body.dark-mode #clear-search-button:hover {
     background: var(--primary);
     color: #FFFFFF;
 }
+/* Posts Pagination */
+
+.posts-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.page-button {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #49316f;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.page-button:hover:not(:disabled) {
+    background: #7354a8;
+    color: #ffffff;
+    border-color: #7354a8;
+}
+
+.page-button.active {
+    background: #49316f;
+    color: #ffffff;
+    border-color: #49316f;
+}
+
+.page-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
