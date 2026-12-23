@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NOVA Social Media Dashboard">
+    <title>NOVA | Social Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .nova-icon {
+            width: 19px;
+            height: 19px;
+            display: inline-block;
+            flex-shrink: 0;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            vertical-align: middle;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 22px 10px;
+        }
+
+        .brand-logo {
+            width: 105px;
+            height: 105px;
+            display: block;
+            overflow: hidden;
+            border-radius: 80%;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .brand > span:last-child {
+            color: #f5eaff;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 8px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .nav-link .nova-icon,
+        .icon-button .nova-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        .stat-icon {
+            display: grid;
+            place-items: center;
+        }
+
+        .stat-icon .nova-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .explore-card > .nova-icon {
+            width: 25px;
+            height: 25px;
+            color: #7138d5;
+        }
+
+        .help-item-icon .nova-icon {
+            width: 19px;
+            height: 19px;
+        }
+
+        .search-box > .nova-icon {
+            width: 17px;
+            height: 17px;
+        }
+
+        .banner-decoration .nova-icon {
+            width: 50px;
+            height: 50px;
+            color: #f3d78f;
+        }
+
+        .help-welcome-icon .nova-icon {
+            width: 27px;
+            height: 27px;
+        }
+
+        .help-footer > span .nova-icon {
+            width: 22px;
+            height: 22px;
+        }
+
+        .admin-avatar .nova-icon {
+            width: 23px;
+            height: 23px;
+        }
+
+        /* TASK FILTERS */
+
+        .task-filters {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .task-filter {
+            padding: 9px 18px;
+            border: 1px solid #e2e2e8;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #555;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .task-filter:hover {
+            border-color: #7354a8;
+            color: #7354a8;
+        }
+
+        .task-filter.active {
+            background: #7354a8;
+            border-color: #7354a8;
+            color: #ffffff;
+        }
+
+        /* Keep hidden sections hidden until JavaScript opens them */
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NOVA ICON LIBRARY -->
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
+    <symbol id="icon-dashboard" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="8" height="8" rx="1.5"/>
+        <rect x="13" y="3" width="8" height="5" rx="1.5"/>
+        <rect x="13" y="10" width="8" height="11" rx="1.5"/>
+        <rect x="3" y="13" width="8" height="8" rx="1.5"/>
+    </symbol>
+
+    <symbol id="icon-posts" viewBox="0 0 24 24">
+        <path d="M5 3h10l4 4v14H5z"/>
+        <path d="M14 3v5h5M8 12h8M8 16h8"/>
+    </symbol>
+
+    <symbol id="icon-users" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="10" cy="7" r="4"/>
+        <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+
+    <symbol id="icon-tasks" viewBox="0 0 24 24">
+        <rect x="4" y="3" width="16" height="18" rx="2"/>
+        <path d="m8 12 2.5 2.5L16 9"/>
+    </symbol>
+
+    <symbol id="icon-analytics" viewBox="0 0 24 24">
+        <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+    </symbol>
+
+    <symbol id="icon-explore" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="m21 21-4.35-4.35"/>
+        <path d="m14 8-2 5-5 2 2-5z"/>
+    </symbol>
+
+    <symbol id="icon-admin" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+        <path d="m9 12 2 2 4-4"/>
+    </symbol>
+
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 2z" transform="translate(-1 -1)"/>
+    </symbol>
+
+    <symbol id="icon-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M9.5 9a2.6 2.6 0 1 1 4.4 1.9c-1.2 1-1.9 1.3-1.9 3.1"/>
+        <path d="M12 17.5h.01"/>
+    </symbol>
+
+    <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-4-4"/>
+    </symbol>
+
+    <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+        <path d="M10 21h4"/>
+    </symbol>
+
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13z"/>
+    </symbol>
+
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
+    </symbol>
+
+    <symbol id="icon-star" viewBox="0 0 24 24">
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/>
+    </symbol>
+
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+
+    <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m18 6-12 12M6 6l12 12"/>
+    </symbol>
+
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6"/>
+    </symbol>
+
+    <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>
+        <path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>
+        <path d="m5 2 .7 1.3L7 4l-1.3.7L3 6l-.7-1.3L3 3l1.3-.7z"/>
+    </symbol>
+
+</svg>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-logo">
+                <img src="Assets/logo.jpeg" alt="NOVA Logo">
+            </span>
+            <span>NOVA</span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="#dashboard-section" class="nav-link active" data-view="dashboard">
+                <svg class="nova-icon"><use href="#icon-dashboard"/></svg>
+                Dashboard
+            </a>
+
+            <a href="#posts-section" class="nav-link" data-view="posts">
+                <svg class="nova-icon"><use href="#icon-posts"/></svg>
+                Posts
+            </a>
+
+            <a href="#users-section" class="nav-link" data-view="users">
+                <svg class="nova-icon"><use href="#icon-users"/></svg>
+                Users
+            </a>
+
+            <a href="#tasks-section" class="nav-link" data-view="tasks">
+                <svg class="nova-icon"><use href="#icon-tasks"/></svg>
+                Tasks
+            </a>
+
+            <a href="#analytics-section" class="nav-link" data-view="analytics">
+                <svg class="nova-icon"><use href="#icon-analytics"/></svg>
+                Analytics
+            </a>
+
+            <a href="#explore-section" class="nav-link" data-view="explore">
+                <svg class="nova-icon"><use href="#icon-explore"/></svg>
+                Explore
+            </a>
+
+            <a href="#" id="nova-admin-link" class="nav-link">
+                <svg class="nova-icon"><use href="#icon-admin"/></svg>
+                NOVA Admin
+            </a>
+
+        </nav>
+
+        <p class="sidebar-label">PREFERENCES</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="#" id="settings-link" class="nav-link">
+                <svg class="nova-icon"><use href="#icon-settings"/></svg>
+                Settings
+            </a>
+
+            <a href="#" id="help-link" class="nav-link">
+                <svg class="nova-icon"><use href="#icon-help"/></svg>
+                Help Center
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-profile">
+                <div class="avatar">N</div>
+                <div>
+                    <strong>NOVA Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+                <p>Welcome back</p>
+                <h2>Your Dashboard</h2>
+            </div>
+
+            <div class="topbar-actions">
+
+                <label class="search-box global-search-box">
+                    <svg class="nova-icon"><use href="#icon-search"/></svg>
+                    <input type="search" id="global-search-input" placeholder="Search anything...">
+                </label>
+
+                <button id="theme-toggle" class="icon-button" type="button" title="Toggle theme" aria-label="Toggle theme">
+                    <svg class="nova-icon"><use href="#icon-moon"/></svg>
+                </button>
+
+                <div class="dropdown-wrap">
+
+                    <button id="notifications-button" class="icon-button" type="button" aria-expanded="false" aria-label="Notifications">
+                        <svg class="nova-icon"><use href="#icon-bell"/></svg>
+                    </button>
+
+                    <div id="notifications-panel" class="dropdown-panel" hidden>
+                        <strong>Notifications</strong>
+                        <p>You're all caught up.</p>
+                    </div>
+
+                </div>
+
+                <div class="dropdown-wrap">
+
+                    <button id="profile-button" class="profile-button" type="button" aria-expanded="false">
+                        <span class="avatar">N</span>
+                        <span>NOVA Admin</span>
+                        <svg class="nova-icon"><use href="#icon-chevron"/></svg>
+                    </button>
+
+                    <div id="profile-menu" class="dropdown-panel" hidden>
+                        <strong>NOVA Admin</strong>
+                        <a href="#dashboard-section">Dashboard</a>
+                        <a href="#" id="profile-admin-link">NOVA Admin</a>
+                        <a href="#" id="profile-settings-link">Settings</a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- WELCOME BANNER -->
+
+        <section id="dashboard-section" class="welcome-banner">
+
+            <div class="banner-content">
+                <p class="eyebrow">YOUR COMMUNITY AT A GLANCE</p>
+                <h1>Welcome to NOVA</h1>
+                <p>Explore your community, discover insights and stay productive.</p>
+
+                <a href="#explore-section" class="explore-nova-button" data-view="explore">
+                    Explore NOVA
+                    <svg class="nova-icon"><use href="#icon-arrow"/></svg>
+                </a>
+            </div>
+
+            <div class="banner-decoration">
+                <img src="Assets/profile.png" alt="NOVA Threads">
+            </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <a href="#posts-section" class="stat-card" data-view="posts">
+                <span class="stat-icon">
+                    <svg class="nova-icon"><use href="#icon-posts"/></svg>
+                </span>
+                <p>Total Posts</p>
+                <h2 id="total-posts">0</h2>
+                <small>Community posts</small>
+            </a>
+
+            <a href="#users-section" class="stat-card" data-view="users">
+                <span class="stat-icon gold">
+                    <svg class="nova-icon"><use href="#icon-users"/></svg>
+                </span>
+                <p>Total Users</p>
+                <h2 id="total-users">0</h2>
+                <small>Registered members</small>
+            </a>
+
+            <a href="#tasks-section" class="stat-card" data-view="tasks">
+                <span class="stat-icon">
+                    <svg class="nova-icon"><use href="#icon-tasks"/></svg>
+                </span>
+                <p>Total Tasks</p>
+                <h2 id="total-todos">0</h2>
+                <small>All activities</small>
+            </a>
+
+            <a href="#tasks-section" class="stat-card" data-view="tasks">
+                <span class="stat-icon gold">
+                    <svg class="nova-icon"><use href="#icon-star"/></svg>
+                </span>
+                <p>Completed Tasks</p>
+                <h2 id="completed-todos">0</h2>
+                <small>Finished activities</small>
+            </a>
+
+        </section>
+
+        <!-- DASHBOARD COLUMNS -->
+
+        <div class="dashboard-columns">
+
+            <!-- LEFT COLUMN: ONE MAIN VIEW AT A TIME -->
+
+            <div class="dashboard-main-column">
+
+                <!-- POSTS: DEFAULT VIEW -->
+
+                <section id="posts-section" class="section-block dashboard-view active-view" data-section="posts">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">COMMUNITY FEED</p>
+                            <h2>Latest Posts</h2>
+                        </div>
+
+                        <div class="post-filters">
+
+                            <label class="search-box">
+                                <svg class="nova-icon"><use href="#icon-search"/></svg>
+                                <input type="search" id="search-input" placeholder="Search posts...">
+                            </label>
+
+                            <select id="author-filter">
+                                <option value="">All Authors</option>
+                            </select>
+
+                            <button type="button" id="clear-search-button">
+                                Clear Search
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <div id="posts-container" class="posts-grid"></div>
+
+                </section>
+
+                <!-- ANALYTICS: HIDDEN UNTIL SELECTED -->
+
+                <section id="analytics-section" class="section-block dashboard-view" data-section="analytics" hidden>
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">PERFORMANCE</p>
+                            <h2>Analytics Overview</h2>
+                        </div>
+                        <span class="section-tag">LIVE DATA</span>
+                    </div>
+
+                    <div class="analytics-grid">
+
+                        <div class="panel analytics-summary">
+                            <h3>Community Summary</h3>
+
+                            <div class="summary-row">
+                                <span>Total Posts</span>
+                                <strong id="analytics-posts">0</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span>Total Users</span>
+                                <strong id="analytics-users">0</strong>
+                            </div>
+
+                            <div class="summary-row">
+                                <span>Task Completion</span>
+                                <strong id="analytics-completion">0%</strong>
+                            </div>
+                        </div>
+
+                        <div class="panel">
+                            <h3>Posts by User</h3>
+                            <div id="posts-chart"></div>
+                        </div>
+
+                        <div class="panel completion-panel">
+                            <h3>Task Progress</h3>
+                            <div class="donut" id="task-donut">
+                                <span id="chart-completion">0%</span>
+                            </div>
+                            <p>Overall completion rate</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- EXPLORE: HIDDEN UNTIL SELECTED -->
+
+                <section id="explore-section" class="section-block dashboard-view" data-section="explore" hidden>
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">DISCOVER</p>
+                            <h2>Explore NOVA</h2>
+                        </div>
+                    </div>
+
+                    <div class="explore-grid">
+
+                        <a href="#posts-section" class="explore-card" data-view="posts">
+                            <svg class="nova-icon"><use href="#icon-posts"/></svg>
+                            <h3>Discover Posts</h3>
+                            <p>Explore the latest community posts.</p>
+                            <b>Explore →</b>
+                        </a>
+
+                        <a href="#users-section" class="explore-card" data-view="users">
+                            <svg class="nova-icon"><use href="#icon-users"/></svg>
+                            <h3>Meet Members</h3>
+                            <p>Discover people in your community.</p>
+                            <b>Explore →</b>
+                        </a>
+
+                        <a href="#tasks-section" class="explore-card" data-view="tasks">
+                            <svg class="nova-icon"><use href="#icon-tasks"/></svg>
+                            <h3>Stay Productive</h3>
+                            <p>Review your tasks and progress.</p>
+                            <b>Explore →</b>
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <!-- USERS: MAIN VIEW WHEN SELECTED -->
+
+                <section id="users-main-section" class="section-block dashboard-view" data-section="users" hidden>
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">PEOPLE</p>
+                            <h2>Community Members</h2>
+                        </div>
+                    </div>
+
+                    <div id="users-main-container" class="users-grid"></div>
+
+                </section>
+
+                <!-- TASKS: MAIN VIEW WHEN SELECTED -->
+
+                <section id="tasks-main-section" class="section-block dashboard-view" data-section="tasks" hidden>
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">YOUR ACTIVITIES</p>
+                            <h2>Tasks & Productivity</h2>
+                        </div>
+                    </div>
+
+                    <!-- TASK FILTER BUTTONS -->
+
+                    <div class="task-filters">
+
+                        <button
+                            type="button"
+                            class="task-filter active"
+                            data-filter="all">
+                            All Tasks
+                        </button>
+
+                        <button
+                            type="button"
+                            class="task-filter"
+                            data-filter="completed">
+                            Completed
+                        </button>
+
+                        <button
+                            type="button"
+                            class="task-filter"
+                            data-filter="pending">
+                            Pending
+                        </button>
+
+                    </div>
+
+                    <!-- MAIN TASK LIST -->
+
+                    <div id="todos-main-container" class="tasks-list"></div>
+
+                </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN: ALWAYS VISIBLE -->
+
+            <aside class="dashboard-side-column">
+
+                <section id="users-section" class="section-block">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">PEOPLE</p>
+                            <h2>Community Members</h2>
+                        </div>
+                    </div>
+
+                    <div id="users-container" class="users-grid"></div>
+
+                </section>
+
+                <section id="tasks-section" class="section-block">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">YOUR ACTIVITIES</p>
+                            <h2>Tasks & Productivity</h2>
+                        </div>
+                    </div>
+
+                    <div id="todos-container" class="tasks-list"></div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+            <span>NOVA</span>
+            <p>Explore. Connect. Stay productive.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- POST DETAILS MODAL -->
+
+<div id="post-modal" class="modal" style="display:none;">
+
+    <div class="modal-content">
+
+        <button id="close-modal" class="close-modal" type="button" aria-label="Close">
+            <svg class="nova-icon"><use href="#icon-close"/></svg>
+        </button>
+
+        <div id="modal-body"></div>
+
+    </div>
+
+</div>
+
+<!-- NOVA ADMIN MODAL -->
+
+<div id="admin-modal" class="modal nova-modal" hidden>
+
+    <div class="modal-content nova-modal-content">
+
+        <button id="close-admin" class="close-modal" type="button" aria-label="Close">
+            <svg class="nova-icon"><use href="#icon-close"/></svg>
+        </button>
+
+        <div class="nova-modal-heading">
+            <p class="eyebrow">WORKSPACE CONTROL</p>
+            <h2>NOVA Admin</h2>
+            <p>Welcome to your NOVA administration workspace.</p>
+        </div>
+
+        <div class="admin-welcome">
+            <div class="admin-avatar">
+                <img src="Assets/image.png" alt="NOVA Entertainment">
+            </div>
+            <div>
+                <h3>Welcome, NOVA Admin</h3>
+                <p>Manage and monitor your community dashboard.</p>
+            </div>
+        </div>
+
+        <div class="admin-summary-grid">
+
+            <div class="admin-summary-item">
+                <span>Total Posts</span>
+                <strong id="admin-total-posts">0</strong>
+            </div>
+
+            <div class="admin-summary-item">
+                <span>Total Users</span>
+                <strong id="admin-total-users">0</strong>
+            </div>
+
+            <div class="admin-summary-item">
+                <span>Total Tasks</span>
+                <strong id="admin-total-tasks">0</strong>
+            </div>
+
+        </div>
+
+        <div class="admin-actions">
+            <button type="button" id="admin-refresh-button">Refresh Dashboard</button>
+            <button type="button" id="admin-settings-button">Open Settings</button>
+            <button type="button" id="admin-help-button">Help Center</button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SETTINGS MODAL -->
+
+<div id="settings-modal" class="modal nova-modal" hidden>
+
+    <div class="modal-content nova-modal-content">
+
+        <button id="close-settings" class="close-modal" type="button" aria-label="Close">
+            <svg class="nova-icon"><use href="#icon-close"/></svg>
+        </button>
+
+        <div class="nova-modal-heading">
+            <p class="eyebrow">PERSONALIZE</p>
+            <h2>Settings</h2>
+            <p>Make your NOVA workspace feel like yours.</p>
+        </div>
+
+        <div class="settings-group">
+            <div>
+                <strong>Appearance</strong>
+                <p>Switch between light and dark mode.</p>
+            </div>
+            <button id="settings-theme-toggle" class="settings-action" type="button">
+                Toggle Theme
+            </button>
+        </div>
+
+        <div class="settings-group">
+            <div>
+                <strong>Compact Dashboard</strong>
+                <p>Use a more space-saving layout.</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="compact-mode-toggle">
+                <span class="switch-slider"></span>
+            </label>
+        </div>
+
+        <div class="settings-group">
+            <div>
+                <strong>Account</strong>
+                <p>NOVA Admin · Administrator</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- HELP CENTER MODAL -->
+
+<div id="help-modal" class="modal nova-modal" hidden>
+
+    <div class="modal-content nova-modal-content help-modal-content">
+
+        <button class="close-modal" id="close-help" aria-label="Close" type="button">
+            <svg class="nova-icon"><use href="#icon-close"/></svg>
+        </button>
+
+        <div class="nova-modal-heading help-heading">
+            <p class="eyebrow">NOVA SUPPORT</p>
+            <h2>How can we help?</h2>
+            <p>Everything you need to know about using your NOVA dashboard.</p>
+        </div>
+
+        <div class="help-welcome">
+            <div class="help-welcome-icon">
+                <svg class="nova-icon"><use href="#icon-sparkles"/></svg>
+            </div>
+            <div>
+                <h3>Welcome to NOVA Help Center</h3>
+                <p>Choose a topic below to discover how each feature works.</p>
+            </div>
+        </div>
+
+        <div class="help-accordion">
+
+            <div class="help-card">
+                <button class="help-question" type="button" aria-expanded="false">
+                    <span class="help-item-icon">
+                        <svg class="nova-icon"><use href="#icon-dashboard"/></svg>
+                    </span>
+                    <span class="help-question-text">
+                        <strong>Dashboard Overview</strong>
+                        <small>Understand your dashboard</small>
+                    </span>
+                    <span class="help-arrow">
+                        <svg class="nova-icon"><use href="#icon-chevron"/></svg>
+                    </span>
+                </button>
+                <div class="help-answer" hidden>
+                    <p>Your dashboard gives you a quick overview of your community. You can see total posts, registered users, all tasks and completed activities.</p>
+                    <a href="#dashboard-section" class="help-navigation">Explore Dashboard →</a>
+                </div>
+            </div>
+
+            <div class="help-card">
+                <button class="help-question" type="button" aria-expanded="false">
+                    <span class="help-item-icon">
+                        <svg class="nova-icon"><use href="#icon-posts"/></svg>
+                    </span>
+                    <span class="help-question-text">
+                        <strong>Posts & Search</strong>
+                        <small>Find and explore community posts</small>
+                    </span>
+                    <span class="help-arrow">
+                        <svg class="nova-icon"><use href="#icon-chevron"/></svg>
+                    </span>
+                </button>
+                <div class="help-answer" hidden>
+                    <p>Browse community posts. Use the search boxes to find content. Select View Details to read comments.</p>
+                    <a href="#posts-section" class="help-navigation">Explore Posts →</a>
+                </div>
+            </div>
+
+            <div class="help-card">
+                <button class="help-question" type="button" aria-expanded="false">
+                    <span class="help-item-icon">
+                        <svg class="nova-icon"><use href="#icon-users"/></svg>
+                    </span>
+                    <span class="help-question-text">
+                        <strong>Community Users</strong>
+                        <small>Discover community members</small>
+                    </span>
+                    <span class="help-arrow">
+                        <svg class="nova-icon"><use href="#icon-chevron"/></svg>
+                    </span>
+                </button>
+                <div class="help-answer" hidden>
+                    <p>The Users section displays community members and their available profile information.</p>
+                    <a href="#users-section" class="help-navigation">Explore Users →</a>
+                </div>
+            </div>
+
+            <div class="help-card">
+                <button class="help-question" type="button" aria-expanded="false">
+                    <span class="help-item-icon">
+                        <svg class="nova-icon"><use href="#icon-tasks"/></svg>
+                    </span>
+                    <span class="help-question-text">
+                        <strong>Tasks & Productivity</strong>
+                        <small>Manage your daily activities</small>
+                    </span>
+                    <span class="help-arrow">
+                        <svg class="nova-icon"><use href="#icon-chevron"/></svg>
+                    </span>
+                </button>
+                <div class="help-answer" hidden>
+                    <p>Click the checkbox beside a task to mark it complete or incomplete. Your completed task count and progress percentage update automatically.</p>
+                    <a href="#tasks-section" class="help-navigation">Explore Tasks →</a>
+                </div>
+            </div>
+
+            <div class="help-card">
+                <button class="help-question" type="button" aria-expanded="false">
+                    <span class="help-item-icon">
+                        <svg class="nova-icon"><use href="#icon-analytics"/></svg>
+                    </span>
+                    <span class="help-question-text">
+                        <strong>Analytics & Reports</strong>
+                        <small>Monitor community performance</small>
+                    </span>
+                    <span class="help-arrow">
+                        <svg class="nova-icon"><use href="#icon-chevron"/></svg>
+                    </span>
+                </button>
+                <div class="help-answer" hidden>
+                    <p>Analytics provides an overview of community posts, registered users, posts by author and task completion progress.</p>
+                    <a href="#analytics-section" class="help-navigation">Explore Analytics →</a>
+                </div>
+            </div>
+
+            <div class="help-card">
+                <button class="help-question" type="button" aria-expanded="false">
+                    <span class="help-item-icon">
+                        <svg class="nova-icon"><use href="#icon-settings"/></svg>
+                    </span>
+                    <span class="help-question-text">
+                        <strong>Settings & Appearance</strong>
+                        <small>Personalize your workspace</small>
+                    </span>
+                    <span class="help-arrow">
+                        <svg class="nova-icon"><use href="#icon-chevron"/></svg>
+                    </span>
+                </button>
+                <div class="help-answer" hidden>
+                    <p>Open Settings to switch between light and dark themes or enable Compact Dashboard mode.</p>
+                    <button type="button" class="help-navigation" id="help-settings-link">Open Settings →</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="help-footer">
+            <span>
+                <svg class="nova-icon"><use href="#icon-sparkles"/></svg>
+            </span>
+            <div>
+                <strong>Made for a better NOVA experience.</strong>
+                <p>Explore, connect and stay productive.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script type="module" src="js/app.js"></script>
+
+</body>
+</html>
