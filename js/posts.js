@@ -1,4 +1,18 @@
+let currentPage = 1;
+const postsPerPage = 6;
+
+let currentPosts = [];
+let currentUsers = [];
+
 export function renderPosts(posts, users) {
+    currentPosts = posts || [];
+    currentUsers = users || [];
+    currentPage = 1;
+
+    renderCurrentPage();
+}
+
+function renderCurrentPage() {
     const postsContainer = document.getElementById("posts-container");
 
     if (!postsContainer) {
@@ -6,17 +20,46 @@ export function renderPosts(posts, users) {
         return;
     }
 
-    postsContainer.innerHTML = "";
+    let pagination = document.getElementById("posts-pagination");
 
-    if (!posts || posts.length === 0) {
-        postsContainer.innerHTML = `
-            <p class="empty-message">No Results Found.</p>
-        `;
+    if (!pagination) {
+        pagination = document.createElement("div");
+        pagination.id = "posts-pagination";
+        pagination.className = "posts-pagination";
+        postsContainer.insertAdjacentElement("afterend", pagination);
+
+        pagination.addEventListener("click", event => {
+            const button = event.target.closest("[data-page]");
+
+            if (!button || button.disabled) return;
+
+            currentPage = Number(button.dataset.page);
+            renderCurrentPage();
+        });
+    }
+
+    postsContainer.innerHTML = "";
+    pagination.innerHTML = "";
+
+    if (currentPosts.length === 0) {
+        postsContainer.innerHTML =
+            '<p class="empty-message">No Results Found.</p>';
         return;
     }
 
-    posts.forEach(post => {
-        const author = users.find(user => user.id === post.userId);
+    const totalPages = Math.ceil(currentPosts.length / postsPerPage);
+
+    const startIndex = (currentPage - 1) * postsPerPage;
+    const pagePosts = currentPosts.slice(
+        startIndex,
+        startIndex + postsPerPage
+    );
+
+    pagePosts.forEach(post => {
+        const author = currentUsers.find(
+            user => user.id === post.userId
+        );
+
         const authorName = author ? author.name : "Unknown User";
         const username = author ? author.username : "unknown";
 
@@ -46,7 +89,6 @@ export function renderPosts(posts, users) {
 
             <div class="post-footer">
                 <span>Post #${post.id}</span>
-
                 <button class="view-post" data-id="${post.id}">
                     View Details →
                 </button>
@@ -55,4 +97,42 @@ export function renderPosts(posts, users) {
 
         postsContainer.appendChild(postCard);
     });
+
+    renderPagination(totalPages);
+}
+
+function renderPagination(totalPages) {
+    const pagination = document.getElementById("posts-pagination");
+
+    if (!pagination || totalPages <= 1) return;
+
+    const previousButton = document.createElement("button");
+    previousButton.textContent = "Previous";
+    previousButton.className = "page-button";
+    previousButton.dataset.page = currentPage - 1;
+    previousButton.disabled = currentPage === 1;
+
+    pagination.appendChild(previousButton);
+
+    for (let page = 1; page <= totalPages; page++) {
+        const button = document.createElement("button");
+
+        button.textContent = page;
+        button.className = "page-button";
+
+        if (page === currentPage) {
+            button.classList.add("active");
+        }
+
+        button.dataset.page = page;
+        pagination.appendChild(button);
+    }
+
+    const nextButton = document.createElement("button");
+    nextButton.textContent = "Next";
+    nextButton.className = "page-button";
+    nextButton.dataset.page = currentPage + 1;
+    nextButton.disabled = currentPage === totalPages;
+
+    pagination.appendChild(nextButton);
 }
